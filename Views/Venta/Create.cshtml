@@ -1,0 +1,148 @@
+﻿@model SistemaGestionInventario.Models.VentaModel
+
+@{
+    ViewData["Title"] = "Nueva Venta";
+}
+
+<h1>Registrar Venta</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <form asp-action="Create">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <!-- FECHA AUTOMÁTICA -->
+                    <div class="mb-3">
+                        <label asp-for="FechaVenta" class="form-label"></label>
+                        <input asp-for="FechaVenta" class="form-control" readonly />
+                    </div>
+
+                    <!-- CANTIDAD -->
+                    <div class="mb-3">
+                        <label asp-for="Cantidad" class="form-label"></label>
+                        <input asp-for="Cantidad"
+                               id="Cantidad"
+                               class="form-control"
+                               min="1"
+                               value="1"
+                               required />
+                        <span asp-validation-for="Cantidad" class="text-danger"></span>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="mb-3">
+                        <label asp-for="Total" class="form-label"></label>
+                        <input asp-for="Total"
+                               id="Total"
+                               class="form-control"
+                               readonly />
+                        <span asp-validation-for="Total" class="text-danger"></span>
+                    </div>
+
+                    <!-- ESTADO -->
+                    <div class="mb-3">
+                        <label asp-for="Estado" class="form-label"></label>
+                        <select asp-for="Estado" class="form-control">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Completada">Completada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                        <span asp-validation-for="Estado" class="text-danger"></span>
+                    </div>
+
+                    <!-- CLIENTE -->
+                    <div class="mb-3">
+                        <label asp-for="ClienteId" class="form-label">Cliente</label>
+                        <select asp-for="ClienteId"
+                                class="form-control"
+                                asp-items="ViewBag.ClienteId"
+                                id="ClienteId">
+                        </select>
+                        <span asp-validation-for="ClienteId" class="text-danger"></span>
+                    </div>
+
+                    <!-- PRODUCTO -->
+                    <div class="mb-3">
+                        <label asp-for="ProductoId" class="form-label">Producto</label>
+                        <select asp-for="ProductoId"
+                                class="form-control"
+                                asp-items="ViewBag.ProductoId"
+                                id="ProductoId">
+                        </select>
+                        <span asp-validation-for="ProductoId" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Guardar Venta
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Volver
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        let precio = 0;
+        let stock = 0;
+
+        function actualizarProducto() {
+
+            let texto = document.getElementById("ProductoId")
+                .options[document.getElementById("ProductoId").selectedIndex].text;
+
+            let precioMatch = texto.match(/\$(\d+(\.\d+)?)/);
+            precio = precioMatch ? parseFloat(precioMatch[1]) : 0;
+
+            let stockMatch = texto.match(/Stock:\s*(\d+)/);
+            stock = stockMatch ? parseInt(stockMatch[1]) : 0;
+
+            let inputCantidad = document.getElementById("Cantidad");
+            inputCantidad.max = stock;
+
+            if (parseInt(inputCantidad.value) > stock) {
+                inputCantidad.value = stock;
+            }
+
+            calcularTotal();
+        }
+
+        function calcularTotal() {
+
+            let cantidad = parseInt(document.getElementById("Cantidad").value);
+
+            if (!cantidad || cantidad < 1) {
+                document.getElementById("Total").value = "";
+                return;
+            }
+
+            if (cantidad > stock) {
+                document.getElementById("Cantidad").value = stock;
+                cantidad = stock;
+            }
+
+            document.getElementById("Total").value = (precio * cantidad).toFixed(2);
+        }
+
+        document.getElementById("ProductoId").addEventListener("change", actualizarProducto);
+        document.getElementById("Cantidad").addEventListener("input", calcularTotal);
+
+        window.onload = actualizarProducto;
+    </script>
+}

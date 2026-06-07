@@ -1,0 +1,137 @@
+﻿@model IEnumerable<SistemaGestionInventario.Models.VentaModel>
+
+@{
+    ViewData["Title"] = "Gestión de Ventas";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-danger text-white">
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h2 class="mb-0">Gestión de Ventas</h2>
+                <small>Sistema de Gestión de Inventario</small>
+            </div>
+
+            <a asp-action="Create" class="btn btn-warning fw-bold">
+                Nueva Venta
+            </a>
+
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover table-bordered align-middle">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th width="220">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <!-- FECHA FORMATEADA -->
+                            <td>
+                                @item.FechaVenta.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @item.Cantidad
+                            </td>
+
+                            <!-- TOTAL FORMATO DINERO -->
+                            <td>
+                                <strong>$@item.Total.ToString("0.00")</strong>
+                            </td>
+
+                            <!-- ESTADO CON COLORES -->
+                            <td>
+                                @if (item.Estado == "Pendiente")
+                                {
+                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                }
+                                else if (item.Estado == "Completada")
+                                {
+                                    <span class="badge bg-success">Completada</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Cancelada</span>
+                                }
+                            </td>
+
+                            <!-- CLIENTE -->
+                            <td>
+                                @if (item.Cliente != null)
+                                {
+                                    <strong>@item.Cliente.Nombre</strong>
+                                }
+                                else
+                                {
+                                    <span>Sin cliente</span>
+                                }
+                            </td>
+
+                            <!-- PRODUCTO -->
+                            <td>
+                                @if (item.Producto != null)
+                                {
+                                    <div>
+                                        <strong>@item.Producto.Nombre</strong><br />
+                                        <small>$@item.Producto.Precio</small>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span>Sin producto</span>
+                                }
+                            </td>
+
+                            <!-- ACCIONES -->
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.VentaId"
+                                   class="btn btn-primary btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.VentaId"
+                                   class="btn btn-success btn-sm">
+                                    Ver
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.VentaId"
+                                   class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

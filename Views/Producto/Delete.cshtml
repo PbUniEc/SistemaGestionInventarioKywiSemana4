@@ -1,0 +1,77 @@
+﻿@model SistemaGestionInventario.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-danger text-white">
+        <h2 class="mb-0">Eliminar Producto</h2>
+        <small>Sistema de Gestión de Inventario</small>
+    </div>
+
+    <div class="card-body">
+
+        <div class="alert alert-warning">
+            <strong>¿Está seguro de eliminar este producto?</strong>
+            Esta acción no se podrá deshacer.
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Nombre del Producto</label>
+                <div class="form-control bg-light">@Model.Nombre</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Código</label>
+                <div class="form-control bg-light">@Model.Codigo</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Precio</label>
+                <div class="form-control bg-light">$ @Model.Precio</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Stock</label>
+                <div class="form-control bg-light">@Model.Stock</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Categoría</label>
+                <div class="form-control bg-light">
+                    @(Model.Categoria != null ? Model.Categoria.Nombre : "Sin categoría")
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Proveedor</label>
+                <div class="form-control bg-light">
+                    @(Model.Proveedor != null ? Model.Proveedor.Nombre : "Sin proveedor")
+                </div>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <form asp-action="Delete">
+
+            <input type="hidden" asp-for="ProductoId" />
+
+            <button type="submit" class="btn btn-danger">
+                Eliminar Producto
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

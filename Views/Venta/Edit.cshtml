@@ -1,0 +1,85 @@
+﻿@model SistemaGestionInventario.Models.VentaModel
+
+@{
+    ViewData["Title"] = "Editar Venta";
+}
+
+<h1>Editar Venta</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <form asp-action="Edit">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <input type="hidden" asp-for="VentaId" />
+
+                    <div class="mb-3">
+                        <label asp-for="FechaVenta" class="form-label"></label>
+                        <input asp-for="FechaVenta" class="form-control" />
+                        <span asp-validation-for="FechaVenta" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cantidad" class="form-label"></label>
+                        <input asp-for="Cantidad" class="form-control" />
+                        <span asp-validation-for="Cantidad" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Total" class="form-label"></label>
+                        <input asp-for="Total" class="form-control" />
+                        <span asp-validation-for="Total" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Estado" class="form-label"></label>
+                        <input asp-for="Estado" class="form-control" />
+                        <span asp-validation-for="Estado" class="text-danger"></span>
+                    </div>
+
+                    <!-- CLIENTE -->
+                    <div class="mb-3">
+                        <label asp-for="ClienteId" class="form-label">Cliente</label>
+                        <select asp-for="ClienteId"
+                                class="form-control"
+                                asp-items="ViewBag.ClienteId">
+                        </select>
+                        <span asp-validation-for="ClienteId" class="text-danger"></span>
+                    </div>
+
+                    <!-- PRODUCTO -->
+                    <div class="mb-3">
+                        <label asp-for="ProductoId" class="form-label">Producto</label>
+                        <select asp-for="ProductoId"
+                                class="form-control"
+                                asp-items="ViewBag.ProductoId">
+                        </select>
+                        <span asp-validation-for="ProductoId" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning">
+                        Actualizar Venta
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Volver
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,84 @@
+﻿@model SistemaGestionInventario.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Nuevo Producto";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+        <h2 class="mb-0">Registrar Producto</h2>
+        <small>Sistema de Gestión de Inventario</small>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Nombre" class="form-label fw-bold">Nombre del Producto</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingrese el nombre del producto" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Codigo" class="form-label fw-bold">Código</label>
+                    <input asp-for="Codigo" class="form-control" placeholder="Ingrese el código" />
+                    <span asp-validation-for="Codigo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Precio" class="form-label fw-bold">Precio</label>
+                    <input asp-for="Precio" class="form-control" />
+                    <span asp-validation-for="Precio" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Stock" class="form-label fw-bold">Stock</label>
+                    <input asp-for="Stock" class="form-control" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoriaId" class="form-label fw-bold">Categoría</label>
+                    <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.CategoriaId">
+                        <option value="">Seleccione una categoría</option>
+                    </select>
+                    <span asp-validation-for="CategoriaId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ProveedorId" class="form-label fw-bold">Proveedor</label>
+                    <select asp-for="ProveedorId" class="form-select" asp-items="ViewBag.ProveedorId">
+                        <option value="">Seleccione un proveedor</option>
+                    </select>
+                    <span asp-validation-for="ProveedorId" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <button type="submit" class="btn btn-success">
+                Guardar Producto
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

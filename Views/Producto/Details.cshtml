@@ -1,0 +1,69 @@
+﻿@model SistemaGestionInventario.Models.ProductoModel
+
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-success text-white">
+        <h2 class="mb-0">Información del Producto</h2>
+        <small>Sistema de Gestión de Inventario</small>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Nombre del Producto</label>
+                <div class="form-control bg-light">@Model.Nombre</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Código</label>
+                <div class="form-control bg-light">@Model.Codigo</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Precio</label>
+                <div class="form-control bg-light">$ @Model.Precio</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Stock Disponible</label>
+                <div class="form-control bg-light">@Model.Stock</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Categoría</label>
+                <div class="form-control bg-light">
+                    @(Model.Categoria != null ? Model.Categoria.Nombre : "Sin categoría")
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Proveedor</label>
+                <div class="form-control bg-light">
+                    @(Model.Proveedor != null ? Model.Proveedor.Nombre : "Sin proveedor")
+                </div>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.ProductoId"
+           class="btn btn-warning">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+
+</div>

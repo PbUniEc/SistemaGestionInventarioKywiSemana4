@@ -1,0 +1,63 @@
+﻿@model SistemaGestionInventario.Models.CategoriaModel
+
+@{
+    ViewData["Title"] = "Detalles de la Categoría";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-info text-white">
+        <h2 class="mb-0">Información de la Categoría</h2>
+        <small>Sistema de Gestión de Inventario</small>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Nombre</label>
+                <div class="form-control bg-light">
+                    @Model.Nombre
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Estado</label>
+                <div class="form-control bg-light">
+                    @Model.Estado
+                </div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label class="fw-bold">Descripción</label>
+                <div class="form-control bg-light" style="height:auto;">
+                    @Model.Descripcion
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold">Fecha de Registro</label>
+                <div class="form-control bg-light">
+                    @Model.FechaRegistro.ToShortDateString()
+                </div>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.CategoriaId"
+           class="btn btn-warning">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+
+</div>

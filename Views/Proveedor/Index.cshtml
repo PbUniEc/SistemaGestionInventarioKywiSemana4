@@ -1,0 +1,80 @@
+﻿@model IEnumerable<SistemaGestionInventario.Models.ProveedorModel>
+
+@{
+    ViewData["Title"] = "Gestión de Proveedores";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-warning text-white">
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h2 class="mb-0">Gestión de Proveedores</h2>
+                <small>Sistema de Gestión de Inventario</small>
+            </div>
+
+            <a asp-action="Create" class="btn btn-dark fw-bold">
+                Nuevo Proveedor
+            </a>
+
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover table-bordered align-middle">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Empresa</th>
+                        <th>Teléfono</th>
+                        <th>Correo Electrónico</th>
+                        <th width="220">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Nombre</td>
+                            <td>@item.Empresa</td>
+                            <td>@item.Telefono</td>
+                            <td>@item.Email</td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.ProveedorId"
+                                   class="btn btn-primary btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.ProveedorId"
+                                   class="btn btn-success btn-sm">
+                                    Ver
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.ProveedorId"
+                                   class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

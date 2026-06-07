@@ -1,0 +1,68 @@
+﻿@model SistemaGestionInventario.Models.CategoriaModel
+
+@{
+    ViewData["Title"] = "Nueva Categoría";
+}
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-success text-white">
+        <h2 class="mb-0">Registrar Categoría</h2>
+        <small>Sistema de Gestión de Inventario</small>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Nombre" class="form-label fw-bold">Nombre</label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Estado" class="form-label fw-bold">Estado</label>
+                    <input asp-for="Estado" class="form-control" />
+                    <span asp-validation-for="Estado" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label asp-for="Descripcion" class="form-label fw-bold">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FechaRegistro" class="form-label fw-bold">Fecha de Registro</label>
+                    <input asp-for="FechaRegistro" class="form-control" type="date" />
+                    <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <button type="submit" class="btn btn-success">
+                Guardar Categoría
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
